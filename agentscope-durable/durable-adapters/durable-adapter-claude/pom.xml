@@ -33,7 +33,7 @@
             <version>${revision}</version>
         </dependency>
         <dependency>
-            <groupId>io.agentscope</groupId>
+            <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-durable-jdbc</artifactId>
             <version>${revision}</version>
             <scope>test</scope>
