@@ -1,39 +1,21 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<!--
-  ~ Copyright 2024-2026 the original author or authors.
-  ~
-  ~ Licensed under the Apache License, Version 2.0 (the "License");
-  ~ you may not use this file except in compliance with the License.
-  ~ You may obtain a copy of the License at
-  ~
-  ~     http://www.apache.org/licenses/LICENSE-2.0
-  ~
-  ~ Unless required by applicable law or agreed to in writing, software
-  ~ distributed under the License is distributed on an "AS IS" BASIS,
-  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  ~ See the License for the specific language governing permissions and
-  ~ limitations under the License.
---><project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
     <groupId>cn.iocoder.agentscope</groupId>
     <artifactId>agentscope-parent</artifactId>
     <packaging>pom</packaging>
     <version>${revision}</version>
     <name>AgentScope Java - Parent</name>
-
     <properties>
-        <revision>2.1.0-jdk8-SNAPSHOT</revision>
+        <revision>2.1.0-jdk8-preview-20261128</revision>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>8</java.version>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
-
         <spotless.version>3.4.0</spotless.version>
         <jacoco.version>0.8.14</jacoco.version>
         <google-java-format.version>1.28.0</google-java-format.version>
-
         <flatten-maven-plugin.version>1.7.3</flatten-maven-plugin.version>
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
         <maven-site-plugin.version>4.0.0-M16</maven-site-plugin.version>
@@ -45,39 +27,30 @@
         <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
         <maven-shade-plugin.version>3.6.2</maven-shade-plugin.version>
         <central.publishing.maven.version>0.10.0</central.publishing.maven.version>
-
         <!-- Alibaba Cloud SDK transitive version-range pins; see dependencyManagement below. -->
         <aliyun-tea.version>1.4.1</aliyun-tea.version>
         <aliyun-java-sdk-core.version>4.7.8</aliyun-java-sdk-core.version>
-
         <maven.deploy.skip>false</maven.deploy.skip>
         <argLine>-Xms512m -Xmx1024m</argLine>
-    <spring-boot.version>2.7.18</spring-boot.version></properties>
-
+        <spring-boot.version>2.7.18</spring-boot.version>
+    </properties>
     <modules>
-        <module>agentscope-java8-compat</module><module>agentscope-core</module>
+        <module>agentscope-java8-compat</module>
+        <module>agentscope-core</module>
         <module>agentscope-extensions</module>
         <module>agentscope-dependencies-bom</module>
         <module>agentscope-distribution</module>
-    <module>agentscope-runtime-sandbox-core</module><module>agentscope-harness</module><module>agentscope-durable</module>
+        <module>agentscope-runtime-sandbox-core</module>
+        <module>agentscope-harness</module>
+        <module>agentscope-durable</module>
         <module>compatibility/a2a-cdi-java8</module>
         <module>compatibility/a2a-sdk-java8</module>
     </modules>
-
     <description>AgentScope Java: Agent-Oriented Programming for Building LLM Applications</description>
-    <url>https://github.com/agentscope-ai/agentscope-java</url>
-
-    <scm>
-        <connection>git@github.com:agentscope-ai/agentscope-java.git</connection>
-        <developerConnection>git@github.com:agentscope-ai/agentscope-java.git</developerConnection>
-        <url>https://github.com/agentscope-ai/agentscope-java</url>
-    </scm>
-
     <organization>
         <name>Alibaba</name>
         <url>https://agentscope.io</url>
     </organization>
-
     <licenses>
         <license>
             <name>Apache 2.0</name>
@@ -85,7 +58,6 @@
             <distribution>repo</distribution>
         </license>
     </licenses>
-
     <developers>
         <developer>
             <id>AgentScopeTeam</id>
@@ -95,7 +67,6 @@
             <organizationUrl>https://agentscope.io</organizationUrl>
         </developer>
     </developers>
-
     <dependencies>
         <!-- Testing dependencies -->
         <dependency>
@@ -129,8 +100,13 @@
             <artifactId>mockwebserver</artifactId>
             <scope>test</scope>
         </dependency>
-    <dependency><groupId>org.mockito</groupId><artifactId>mockito-inline</artifactId><scope>test</scope><version>4.11.0</version></dependency></dependencies>
-
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-inline</artifactId>
+            <scope>test</scope>
+            <version>4.11.0</version>
+        </dependency>
+    </dependencies>
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -147,7 +123,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
             <!--
               Alibaba Cloud SDK transitive dependencies declare version RANGES:
                 - com.aliyun:tea                  [1.1.14, 2.0.0) via alibabacloud-gateway-spi:0.0.3
@@ -174,7 +149,6 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-
     <distributionManagement>
         <repository>
             <id>sonatype-nexus-staging</id>
@@ -187,92 +161,92 @@
             <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
         </snapshotRepository>
     </distributionManagement>
-
     <build>
         <testSourceDirectory>${project.build.directory}/generated-test-sources/java8</testSourceDirectory>
-		<sourceDirectory>${project.build.directory}/generated-sources/java8</sourceDirectory>
-		<plugins>
+        <sourceDirectory>${project.build.directory}/generated-sources/java8</sourceDirectory>
+        <plugins>
             <plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.14.1</version>
-				<configuration>
-					<release>8</release>
-					<compilerArgs>
-						<arg>-parameters</arg>
-						<arg>-XDstringConcat=inline</arg>
-					</compilerArgs>
-					<annotationProcessorPaths>
-						<path>
-							<groupId>com.github.bsideup.jabel</groupId>
-							<artifactId>jabel-javac-plugin</artifactId>
-							<version>1.0.0</version>
-						</path>
-						</annotationProcessorPaths>
-				</configuration>
-			</plugin>
-			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>exec-maven-plugin</artifactId>
-				<version>3.6.3</version>
-				<dependencies>
-					<dependency>
-						<groupId>com.github.javaparser</groupId>
-						<artifactId>javaparser-core</artifactId>
-						<version>3.28.2</version>
-					</dependency>
-					<dependency>
-						<groupId>com.github.javaparser</groupId>
-						<artifactId>javaparser-symbol-solver-core</artifactId>
-						<version>3.28.2</version>
-					</dependency>
-				</dependencies>
-				<executions>
-					<execution>
-						<id>java8-main-sources</id>
-						<phase>generate-sources</phase>
-						<goals>
-							<goal>exec</goal>
-						</goals>
-						<configuration>
-							<executable>${java.home}/bin/java</executable>
-							<arguments>
-								<argument>--source</argument>
-								<argument>17</argument>
-								<argument>-cp</argument>
-								<classpath/>
-								<argument>${maven.multiModuleProjectDirectory}/compatibility/java8/Java8SourceGenerator.java</argument>
-								<argument>${project.basedir}/src/main/java</argument>
-								<argument>${project.build.directory}/generated-sources/java8</argument>
-							</arguments>
-						</configuration>
-					</execution>
-					<execution>
-						<id>java8-test-sources</id>
-						<phase>generate-test-sources</phase>
-						<goals>
-							<goal>exec</goal>
-						</goals>
-						<configuration>
-							<executable>${java.home}/bin/java</executable>
-							<arguments>
-								<argument>--source</argument>
-								<argument>17</argument>
-								<argument>-cp</argument>
-								<classpath/>
-								<argument>${maven.multiModuleProjectDirectory}/compatibility/java8/Java8SourceGenerator.java</argument>
-								<argument>${project.basedir}/src/test/java</argument>
-								<argument>${project.build.directory}/generated-test-sources/java8</argument>
-							</arguments>
-						<skip>${maven.test.skip}</skip></configuration>
-					</execution>
-				</executions>
-				<configuration>
-					<includePluginDependencies>true</includePluginDependencies>
-					<classpathScope>compile</classpathScope>
-				</configuration>
-			</plugin>
-			<plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+                <configuration>
+                    <release>8</release>
+                    <compilerArgs>
+                        <arg>-parameters</arg>
+                        <arg>-XDstringConcat=inline</arg>
+                    </compilerArgs>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>com.github.bsideup.jabel</groupId>
+                            <artifactId>jabel-javac-plugin</artifactId>
+                            <version>1.0.0</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.6.3</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>com.github.javaparser</groupId>
+                        <artifactId>javaparser-core</artifactId>
+                        <version>3.28.2</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>com.github.javaparser</groupId>
+                        <artifactId>javaparser-symbol-solver-core</artifactId>
+                        <version>3.28.2</version>
+                    </dependency>
+                </dependencies>
+                <executions>
+                    <execution>
+                        <id>java8-main-sources</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>${java.home}/bin/java</executable>
+                            <arguments>
+                                <argument>--source</argument>
+                                <argument>17</argument>
+                                <argument>-cp</argument>
+                                <classpath />
+                                <argument>${maven.multiModuleProjectDirectory}/compatibility/java8/Java8SourceGenerator.java</argument>
+                                <argument>${project.basedir}/src/main/java</argument>
+                                <argument>${project.build.directory}/generated-sources/java8</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>java8-test-sources</id>
+                        <phase>generate-test-sources</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>${java.home}/bin/java</executable>
+                            <arguments>
+                                <argument>--source</argument>
+                                <argument>17</argument>
+                                <argument>-cp</argument>
+                                <classpath />
+                                <argument>${maven.multiModuleProjectDirectory}/compatibility/java8/Java8SourceGenerator.java</argument>
+                                <argument>${project.basedir}/src/test/java</argument>
+                                <argument>${project.build.directory}/generated-test-sources/java8</argument>
+                            </arguments>
+                            <skip>${maven.test.skip}</skip>
+                        </configuration>
+                    </execution>
+                </executions>
+                <configuration>
+                    <includePluginDependencies>true</includePluginDependencies>
+                    <classpathScope>compile</classpathScope>
+                </configuration>
+            </plugin>
+            <plugin>
                 <groupId>com.diffplug.spotless</groupId>
                 <artifactId>spotless-maven-plugin</artifactId>
                 <version>${spotless.version}</version>
@@ -294,8 +268,8 @@
                                 <include>.gitignore</include>
                             </includes>
                             <!-- define the steps to apply to those files -->
-                            <trimTrailingWhitespace/>
-                            <endWithNewline/>
+                            <trimTrailingWhitespace />
+                            <endWithNewline />
                             <indent>
                                 <tabs>true</tabs>
                                 <spacesPerTab>4</spacesPerTab>
@@ -309,10 +283,10 @@
                             <include>src/test/java/**/*.java</include>
                             <include>compatibility/java8/*.java</include>
                         </includes>
-                        <removeUnusedImports/>
-                        <forbidWildcardImports/>
-                        <formatAnnotations/>
-                        <importOrder/>
+                        <removeUnusedImports />
+                        <forbidWildcardImports />
+                        <formatAnnotations />
+                        <importOrder />
                         <!-- apply a specific flavor of google-java-format and reflow long strings -->
                         <googleJavaFormat>
                             <version>${google-java-format.version}</version>
@@ -376,19 +350,14 @@
                 <version>${maven-surefire-plugin.version}</version>
                 <configuration>
                     <argLine>@{argLine} ${argLine}</argLine>
-
                     <useFile>false</useFile>
                     <trimStackTrace>false</trimStackTrace>
-
                     <!-- Show test timing information -->
                     <reportFormat>plain</reportFormat>
-
                     <!-- Output test execution times in the logs -->
                     <redirectTestOutputToFile>false</redirectTestOutputToFile>
-
                     <!-- Ignore missing test patterns -->
                     <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
-
                     <!--
                         Backstop for a hung test fork: kill it after 30 minutes instead of
                         letting a stuck fork pin its reactor thread until the CI job timeout.
@@ -397,7 +366,6 @@
                         offending module in the build log rather than a silent hang.
                     -->
                     <forkedProcessTimeoutInSeconds>1800</forkedProcessTimeoutInSeconds>
-
                     <!--
                         Phase 0: redirect HarnessAgent's default JsonSession root into the
                         build directory so test runs don't pollute (or get polluted by)
@@ -487,7 +455,6 @@
             </plugin>
         </plugins>
     </build>
-
     <profiles>
         <profile>
             <id>release</id>
@@ -506,7 +473,6 @@
                             </execution>
                         </executions>
                     </plugin>
-
                     <plugin>
                         <groupId>org.sonatype.central</groupId>
                         <artifactId>central-publishing-maven-plugin</artifactId>
@@ -527,4 +493,11 @@
             </build>
         </profile>
     </profiles>
+    <url>https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-jdk8-preview-20261128</url>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-agentscope-java.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-agentscope-java.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-jdk8-preview-20261128</url>
+        <tag>v2.1.0-jdk8-preview-20261128</tag>
+    </scm>
 </project>

@@ -1,42 +1,16 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<!--
-  ~ Copyright 2024-2026 the original author or authors.
-  ~
-  ~ Licensed under the Apache License, Version 2.0 (the "License");
-  ~ you may not use this file except in compliance with the License.
-  ~ You may obtain a copy of the License at
-  ~
-  ~     http://www.apache.org/licenses/LICENSE-2.0
-  ~
-  ~ Unless required by applicable law or agreed to in writing, software
-  ~ distributed under the License is distributed on an "AS IS" BASIS,
-  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  ~ See the License for the specific language governing permissions and
-  ~ limitations under the License.
---><project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
     <groupId>cn.iocoder.agentscope</groupId>
     <artifactId>agentscope-dependencies-bom</artifactId>
     <version>${revision}</version>
-
     <packaging>pom</packaging>
-
     <name>AgentScope Java - Dependencies Bom</name>
     <description>AgentScope Dependencies Bom</description>
-    <url>https://github.com/agentscope-ai/agentscope-java</url>
-
-    <scm>
-        <connection>git@github.com:agentscope-ai/agentscope-java.git</connection>
-        <developerConnection>git@github.com:agentscope-ai/agentscope-java.git</developerConnection>
-        <url>https://github.com/agentscope-ai/agentscope-java</url>
-    </scm>
-
     <organization>
         <name>Alibaba</name>
         <url>https://agentscope.io</url>
     </organization>
-
     <licenses>
         <license>
             <name>Apache 2.0</name>
@@ -44,7 +18,6 @@
             <distribution>repo</distribution>
         </license>
     </licenses>
-
     <developers>
         <developer>
             <id>AgentScopeTeam</id>
@@ -54,16 +27,14 @@
             <organizationUrl>https://agentscope.io</organizationUrl>
         </developer>
     </developers>
-
     <properties>
         <minio.version>8.6.0</minio.version>
-        <revision>2.1.0-jdk8-SNAPSHOT</revision>
+        <revision>2.1.0-jdk8-preview-20261128</revision>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>8</java.version>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
-
         <opentelemetry.version>1.68.0</opentelemetry.version>
         <aliyun-sdk-oss.version>3.18.5</aliyun-sdk-oss.version>
         <okhttp.version>4.12.0</okhttp.version>
@@ -98,7 +69,6 @@
         <fabric8.kubernetes-client.version>6.14.0</fabric8.kubernetes-client.version>
         <gson.version>2.15.0</gson.version>
         <protobuf.java.version>4.36.2</protobuf.java.version>
-
         <spotless.version>3.4.0</spotless.version>
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
         <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
@@ -106,20 +76,24 @@
         <google-java-format.version>1.28.0</google-java-format.version>
         <maven.deploy.skip>false</maven.deploy.skip>
         <central.publishing.maven.version>0.10.0</central.publishing.maven.version>
-    <httpcore5.version>5.4.4</httpcore5.version>
+        <httpcore5.version>5.4.4</httpcore5.version>
         <kotlin.version>1.9.24</kotlin.version>
         <anthropic.version>2.72.0</anthropic.version>
         <google-genai.version>1.80.0</google-genai.version>
-    <postgresql.version>42.7.11</postgresql.version>
+        <postgresql.version>42.7.11</postgresql.version>
         <mysql.version>9.6.0</mysql.version>
         <redisson.version>4.2.0</redisson.version>
         <lettuce.version>6.4.2.RELEASE</lettuce.version>
         <mongodb-driver.version>5.3.1</mongodb-driver.version>
-        <testcontainers.version>1.21.4</testcontainers.version><bailian.version>2.14.5</bailian.version>
+        <testcontainers.version>1.21.4</testcontainers.version>
+        <bailian.version>2.14.5</bailian.version>
         <quartz.version>2.4.1</quartz.version>
         <bouncycastle.version>1.87</bouncycastle.version>
-        <jgit.version>5.13.5.202508271544-r</jgit.version><openai-java.version>4.101.0</openai-java.version><xxl-job.version>2.5.0</xxl-job.version><nacos-client.version>3.3.0</nacos-client.version></properties>
-
+        <jgit.version>5.13.5.202508271544-r</jgit.version>
+        <openai-java.version>4.101.0</openai-java.version>
+        <xxl-job.version>2.5.0</xxl-job.version>
+        <nacos-client.version>3.3.0</nacos-client.version>
+    </properties>
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -177,15 +151,30 @@
                 <artifactId>socket.io-client</artifactId>
                 <version>${socket.io-client.version}</version>
             </dependency>
-            <dependency><groupId>io.minio</groupId><artifactId>minio</artifactId><version>${minio.version}</version></dependency>
-            <dependency><groupId>org.testcontainers</groupId><artifactId>testcontainers-bom</artifactId><version>${testcontainers.version}</version><type>pom</type><scope>import</scope></dependency><dependency>
+            <dependency>
+                <groupId>io.minio</groupId>
+                <artifactId>minio</artifactId>
+                <version>${minio.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.testcontainers</groupId>
+                <artifactId>testcontainers-bom</artifactId>
+                <version>${testcontainers.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
                 <groupId>org.jetbrains.kotlin</groupId>
                 <artifactId>kotlin-bom</artifactId>
                 <version>${kotlin.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <dependency><groupId>com.aliyun.oss</groupId><artifactId>aliyun-sdk-oss</artifactId><version>${aliyun-sdk-oss.version}</version></dependency>
+            <dependency>
+                <groupId>com.aliyun.oss</groupId>
+                <artifactId>aliyun-sdk-oss</artifactId>
+                <version>${aliyun-sdk-oss.version}</version>
+            </dependency>
             <dependency>
                 <groupId>io.opentelemetry</groupId>
                 <artifactId>opentelemetry-bom</artifactId>
@@ -193,7 +182,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
             <dependency>
                 <groupId>com.squareup.okhttp3</groupId>
                 <artifactId>okhttp-bom</artifactId>
@@ -201,7 +189,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
             <dependency>
                 <groupId>io.fabric8</groupId>
                 <artifactId>kubernetes-client-bom</artifactId>
@@ -209,13 +196,11 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
             <dependency>
                 <groupId>com.google.protobuf</groupId>
                 <artifactId>protobuf-java</artifactId>
                 <version>${protobuf.java.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>io.projectreactor</groupId>
                 <artifactId>reactor-bom</artifactId>
@@ -223,7 +208,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
             <dependency>
                 <groupId>com.fasterxml.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>
@@ -231,7 +215,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.mockito</groupId>
                 <artifactId>mockito-bom</artifactId>
@@ -239,7 +222,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
             <dependency>
                 <groupId>org.junit</groupId>
                 <artifactId>junit-bom</artifactId>
@@ -247,31 +229,26 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
             <dependency>
                 <groupId>com.alibaba</groupId>
                 <artifactId>dashscope-sdk-java</artifactId>
                 <version>${dashscope-sdk-java.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
                 <version>${slf4j.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>ch.qos.logback</groupId>
                 <artifactId>logback-classic</artifactId>
                 <version>${logback.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>org.apache.httpcomponents.client5</groupId>
                 <artifactId>httpclient5</artifactId>
                 <version>${httpclient5.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>io.opentelemetry.instrumentation</groupId>
                 <artifactId>opentelemetry-reactor-3.1</artifactId>
@@ -283,34 +260,32 @@
                 <version>${opentelemetry-semconv-incubating.version}</version>
                 <scope>test</scope>
             </dependency>
-
             <dependency>
                 <groupId>redis.clients</groupId>
                 <artifactId>jedis</artifactId>
                 <version>${jedis.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-autoconfigure</artifactId>
                 <version>${spring-boot.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>com.networknt</groupId>
                 <artifactId>json-schema-validator</artifactId>
                 <version>${json-schema-validator.version}</version>
                 <exclusions>
-                    <exclusion><groupId>com.ethlo.time</groupId><artifactId>itu</artifactId></exclusion>
+                    <exclusion>
+                        <groupId>com.ethlo.time</groupId>
+                        <artifactId>itu</artifactId>
+                    </exclusion>
                 </exclusions>
             </dependency>
-
             <dependency>
                 <groupId>org.yaml</groupId>
                 <artifactId>snakeyaml</artifactId>
                 <version>${snakeyaml.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>com.github.victools</groupId>
                 <artifactId>jsonschema-generator</artifactId>
@@ -322,21 +297,37 @@
                     </exclusion>
                 </exclusions>
             </dependency>
-
             <dependency>
                 <groupId>com.github.victools</groupId>
                 <artifactId>jsonschema-module-jackson</artifactId>
                 <version>${jsonschema-generator.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>org.apache.commons</groupId>
                 <artifactId>commons-lang3</artifactId>
                 <version>${commons-lang3.version}</version>
             </dependency>
-
-            <dependency><groupId>cn.iocoder.spring-ai</groupId><artifactId>spring-ai-itu-compat</artifactId><version>2.1.0-jdk8-SNAPSHOT</version></dependency>
-            <dependency><groupId>cn.iocoder.spring-ai</groupId><artifactId>spring-ai-mcp-core-compat</artifactId><version>2.1.0-jdk8-SNAPSHOT</version></dependency><dependency><groupId>cn.iocoder.spring-ai</groupId><artifactId>spring-ai-mcp-json-jackson2-compat</artifactId><version>2.1.0-jdk8-SNAPSHOT</version></dependency><dependency><groupId>cn.iocoder.spring-ai</groupId><artifactId>spring-ai-jdk-http-compat</artifactId><version>2.1.0-jdk8-SNAPSHOT</version></dependency><dependency>
+            <dependency>
+                <groupId>cn.iocoder.spring-ai</groupId>
+                <artifactId>spring-ai-itu-compat</artifactId>
+                <version>2.1.1-jdk8-preview-20261128</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.spring-ai</groupId>
+                <artifactId>spring-ai-mcp-core-compat</artifactId>
+                <version>2.1.1-jdk8-preview-20261128</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.spring-ai</groupId>
+                <artifactId>spring-ai-mcp-json-jackson2-compat</artifactId>
+                <version>2.1.1-jdk8-preview-20261128</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.spring-ai</groupId>
+                <artifactId>spring-ai-jdk-http-compat</artifactId>
+                <version>2.1.1-jdk8-preview-20261128</version>
+            </dependency>
+            <dependency>
                 <groupId>org.apache.httpcomponents.core5</groupId>
                 <artifactId>httpcore5</artifactId>
                 <version>${httpcore5.version}</version>
@@ -351,38 +342,48 @@
                 <artifactId>httpcore5-reactive</artifactId>
                 <version>${httpcore5.version}</version>
             </dependency>
-                <dependency><groupId>com.anthropic</groupId><artifactId>anthropic-java</artifactId><version>${anthropic.version}</version></dependency>
-            <dependency><groupId>com.google.genai</groupId><artifactId>google-genai</artifactId><version>${google-genai.version}</version></dependency>
-        <dependency>
+            <dependency>
+                <groupId>com.anthropic</groupId>
+                <artifactId>anthropic-java</artifactId>
+                <version>${anthropic.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.genai</groupId>
+                <artifactId>google-genai</artifactId>
+                <version>${google-genai.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.postgresql</groupId>
                 <artifactId>postgresql</artifactId>
                 <version>${postgresql.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>com.mysql</groupId>
                 <artifactId>mysql-connector-j</artifactId>
                 <version>${mysql.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>org.redisson</groupId>
                 <artifactId>redisson</artifactId>
                 <version>${redisson.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>io.lettuce</groupId>
                 <artifactId>lettuce-core</artifactId>
                 <version>${lettuce.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>org.mongodb</groupId>
                 <artifactId>mongodb-driver-sync</artifactId>
                 <version>${mongodb-driver.version}</version>
-            <!--Native java.lang.Record codec requires Java17; Java8 uses the standard BSON/POJO codecs.--><exclusions><exclusion><groupId>org.mongodb</groupId><artifactId>bson-record-codec</artifactId></exclusion></exclusions></dependency>
-
+                <!--Native java.lang.Record codec requires Java17; Java8 uses the standard BSON/POJO codecs.-->
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.mongodb</groupId>
+                        <artifactId>bson-record-codec</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
             <dependency>
                 <groupId>org.bouncycastle</groupId>
                 <artifactId>bcprov-jdk18on</artifactId>
@@ -398,33 +399,48 @@
                 <artifactId>bcutil-jdk18on</artifactId>
                 <version>${bouncycastle.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>com.aliyun</groupId>
                 <artifactId>bailian20231229</artifactId>
                 <version>${bailian.version}</version>
             </dependency>
-
             <dependency>
                 <groupId>org.quartz-scheduler</groupId>
                 <artifactId>quartz</artifactId>
                 <version>${quartz.version}</version>
             </dependency>
-
-            <dependency><groupId>org.eclipse.jgit</groupId><artifactId>org.eclipse.jgit</artifactId><version>${jgit.version}</version></dependency><dependency><groupId>com.openai</groupId><artifactId>openai-java</artifactId><version>${openai-java.version}</version></dependency><dependency><groupId>com.xuxueli</groupId><artifactId>xxl-job-core</artifactId><version>${xxl-job.version}</version></dependency><dependency><groupId>com.alibaba.nacos</groupId><artifactId>nacos-client</artifactId><version>${nacos-client.version}</version></dependency>
-        <dependency>
-            <groupId>com.google.protobuf</groupId>
-            <artifactId>protobuf-java-util</artifactId>
-            <version>${protobuf.java.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.alibaba.nacos</groupId>
-            <artifactId>nacos-maintainer-client</artifactId>
-            <version>${nacos-client.version}</version>
-        </dependency>
-    </dependencies>
+            <dependency>
+                <groupId>org.eclipse.jgit</groupId>
+                <artifactId>org.eclipse.jgit</artifactId>
+                <version>${jgit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.openai</groupId>
+                <artifactId>openai-java</artifactId>
+                <version>${openai-java.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.xuxueli</groupId>
+                <artifactId>xxl-job-core</artifactId>
+                <version>${xxl-job.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.nacos</groupId>
+                <artifactId>nacos-client</artifactId>
+                <version>${nacos-client.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.protobuf</groupId>
+                <artifactId>protobuf-java-util</artifactId>
+                <version>${protobuf.java.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.nacos</groupId>
+                <artifactId>nacos-maintainer-client</artifactId>
+                <version>${nacos-client.version}</version>
+            </dependency>
+        </dependencies>
     </dependencyManagement>
-
     <distributionManagement>
         <repository>
             <id>sonatype-nexus-staging</id>
@@ -437,7 +453,6 @@
             <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
         </snapshotRepository>
     </distributionManagement>
-
     <build>
         <plugins>
             <plugin>
@@ -462,8 +477,8 @@
                                 <include>.gitignore</include>
                             </includes>
                             <!-- define the steps to apply to those files -->
-                            <trimTrailingWhitespace/>
-                            <endWithNewline/>
+                            <trimTrailingWhitespace />
+                            <endWithNewline />
                             <indent>
                                 <tabs>true</tabs>
                                 <spacesPerTab>4</spacesPerTab>
@@ -472,9 +487,9 @@
                     </formats>
                     <!-- define a language-specific format -->
                     <java>
-                        <removeUnusedImports/>
-                        <forbidWildcardImports/>
-                        <importOrder/>
+                        <removeUnusedImports />
+                        <forbidWildcardImports />
+                        <importOrder />
                         <!-- apply a specific flavor of google-java-format and reflow long strings -->
                         <googleJavaFormat>
                             <version>${google-java-format.version}</version>
@@ -520,7 +535,6 @@
             </plugin>
         </plugins>
     </build>
-
     <profiles>
         <profile>
             <id>release</id>
@@ -539,7 +553,6 @@
                             </execution>
                         </executions>
                     </plugin>
-
                     <plugin>
                         <groupId>org.sonatype.central</groupId>
                         <artifactId>central-publishing-maven-plugin</artifactId>
@@ -553,4 +566,11 @@
             </build>
         </profile>
     </profiles>
+    <url>https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-jdk8-preview-20261128</url>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-agentscope-java.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-agentscope-java.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-jdk8-preview-20261128</url>
+        <tag>v2.1.0-jdk8-preview-20261128</tag>
+    </scm>
 </project>
