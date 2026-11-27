@@ -4,7 +4,7 @@ Docker Sandbox 在 JDK 8、17、25 的非 root 容器冷恢复验证中保留了
 
 发版记录见[芋道变更日志](CHANGELOG-YUDAO.md)。
 
-上游源码已对齐至 `21be74a8a`。安装包已在 Boot 2.7.18／原生 JDK 8 通过 Ollama 工具与文本回归。
+上游源码已对齐至 `5ef06fab9`。 本轮在 JDK 8 验证 POSIX Shell 进程树清理、Docker 工作区及 Durable 恢复。安装包已在 Boot 2.7.18／原生 JDK 8 通过 Ollama 工具与文本回归。
 Harness 与 AgentRun、Daytona、E2B、Kubernetes 沙箱模块通过工作区权限保留和子 Agent 等待逻辑定向回归。
 
 > 版本命名：保留当前源码基线的官方版本号；共用现代制品不加 JDK 后缀，隔离维护的兼容路线添加 `jdk8` / `jdk17` / `jdk25`。开发版本使用 SNAPSHOT。JDK 路线后缀不等于最低字节码版本，框架依赖仍按 Boot 版本选择。
@@ -201,6 +201,12 @@ AgentScope Java 2.0 is a production-ready framework for building distributed, en
 
 ## News
 <!-- BEGIN NEWS -->
+- **[2026-11] `v2.0.5`:** Maintenance release backporting fixes for state persistence, tool-call argument handling, context compaction, memory durability, skills, and sandboxes; updates the default Anthropic and Gemini models. [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.5)
+- **[2026-11] `2.1` Durable (in development):** Introduces durable execution for long-running tasks with persistent Turns, ordered queues, steering/injection, pause/resume, failure recovery, and asynchronous sandbox execution. [Docs](https://java.agentscope.io/dev/en/docs/harness/durable)
+- **[2026-10] `v2.0.4`:** Adds OpenAI Responses API support, a redesigned AgentScope Service, new channel and storage integrations, and stronger isolation for concurrent agent runs, tools, and skills. [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.4)
+- **[2026-09] `v2.0.3`:** Adds Anthropic prompt caching, the `deliver_artifact` tool, `FinalAnswerFilterMiddleware`, state versioning and optimistic concurrency primitives, and `AgentProtocolEventBus`; overhauls the console transcript. [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.3)
+- **[2026-09] `v2.0.2`:** Routes tasks through `AgentFactory`, improves RuntimeContext propagation, forwards the full remote subagent event stream, and decouples `TaskStore` from execution workspace management. [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.2)
+- **[2026-08] `v2.0.1`:** First maintenance release after 2.0 GA, expanding the model ecosystem with DeepSeek, GLM, Kimi, MiniMax, and OpenAI-compatible providers; adds middleware ordering, remote subagent streaming and HITL resume, plus production reliability fixes. [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.1)
 - **[2026-07] `v2.0.0 GA`:** First production-ready release! Dual-layer agent architecture, event stream, permission system, middleware, workspace sandbox, multi-agent orchestration, and distributed deployment all ready. [Docs](https://java.agentscope.io/) | [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.0)
 - **[2026-07] `v2.0.0-RC5`:** Model provider modularization; unified DataBlock multimodal support; native structured output; Channel IM integration; Tencent Cloud COS state persistence. [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.0-RC5)
 - **[2026-06] `v2.0.0-RC4`:** Async tool execution and scheduled wakeup dispatching; subagent cross-replica routing and session recovery. [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.0-RC4)

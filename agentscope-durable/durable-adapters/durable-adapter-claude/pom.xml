@@ -27,10 +27,21 @@
     <artifactId>agentscope-durable-adapter-claude</artifactId>
     <name>AgentScope Durable - Claude Managed Agents Adapter</name>
     <dependencies>
+<dependency>
+    <groupId>cn.iocoder.spring-ai</groupId>
+    <artifactId>spring-ai-jdk-http-compat</artifactId>
+    <scope>test</scope>
+</dependency>
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-durable-runtime</artifactId>
             <version>${revision}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.iocoder.agentscope</groupId>
+            <artifactId>agentscope-extensions-durable-jdbc</artifactId>
+            <version>${revision}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 </project>
