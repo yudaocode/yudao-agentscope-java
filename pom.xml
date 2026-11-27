@@ -1,39 +1,21 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<!--
-  ~ Copyright 2024-2026 the original author or authors.
-  ~
-  ~ Licensed under the Apache License, Version 2.0 (the "License");
-  ~ you may not use this file except in compliance with the License.
-  ~ You may obtain a copy of the License at
-  ~
-  ~     http://www.apache.org/licenses/LICENSE-2.0
-  ~
-  ~ Unless required by applicable law or agreed to in writing, software
-  ~ distributed under the License is distributed on an "AS IS" BASIS,
-  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  ~ See the License for the specific language governing permissions and
-  ~ limitations under the License.
---><project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
     <groupId>cn.iocoder.agentscope</groupId>
     <artifactId>agentscope-parent</artifactId>
     <packaging>pom</packaging>
     <version>${revision}</version>
     <name>AgentScope Java - Parent</name>
-
     <properties>
-        <revision>2.1.0-SNAPSHOT</revision>
+        <revision>2.1.0-preview-20261128</revision>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>17</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
-
         <spotless.version>3.4.0</spotless.version>
         <jacoco.version>0.8.14</jacoco.version>
         <google-java-format.version>1.28.0</google-java-format.version>
-
         <flatten-maven-plugin.version>1.7.3</flatten-maven-plugin.version>
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
         <maven-site-plugin.version>4.0.0-M16</maven-site-plugin.version>
@@ -45,15 +27,12 @@
         <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
         <maven-shade-plugin.version>3.6.2</maven-shade-plugin.version>
         <central.publishing.maven.version>0.10.0</central.publishing.maven.version>
-
         <!-- Alibaba Cloud SDK transitive version-range pins; see dependencyManagement below. -->
         <aliyun-tea.version>1.4.1</aliyun-tea.version>
         <aliyun-java-sdk-core.version>4.7.8</aliyun-java-sdk-core.version>
-
         <maven.deploy.skip>false</maven.deploy.skip>
         <argLine>-Xms512m -Xmx1024m</argLine>
     </properties>
-
     <modules>
         <module>agentscope-core</module>
         <module>agentscope-harness</module>
@@ -62,22 +41,13 @@
         <module>agentscope-examples</module>
         <module>agentscope-dependencies-bom</module>
         <module>agentscope-distribution</module>
-    <module>agentscope-runtime-sandbox-core</module></modules>
-
+        <module>agentscope-runtime-sandbox-core</module>
+    </modules>
     <description>AgentScope Java: Agent-Oriented Programming for Building LLM Applications</description>
-    <url>https://github.com/agentscope-ai/agentscope-java</url>
-
-    <scm>
-        <connection>git@github.com:agentscope-ai/agentscope-java.git</connection>
-        <developerConnection>git@github.com:agentscope-ai/agentscope-java.git</developerConnection>
-        <url>https://github.com/agentscope-ai/agentscope-java</url>
-    </scm>
-
     <organization>
         <name>Alibaba</name>
         <url>https://agentscope.io</url>
     </organization>
-
     <licenses>
         <license>
             <name>Apache 2.0</name>
@@ -85,7 +55,6 @@
             <distribution>repo</distribution>
         </license>
     </licenses>
-
     <developers>
         <developer>
             <id>AgentScopeTeam</id>
@@ -95,7 +64,6 @@
             <organizationUrl>https://agentscope.io</organizationUrl>
         </developer>
     </developers>
-
     <dependencies>
         <!-- Testing dependencies -->
         <dependency>
@@ -130,7 +98,6 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -147,7 +114,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
             <!--
               Alibaba Cloud SDK transitive dependencies declare version RANGES:
                 - com.aliyun:tea                  [1.1.14, 2.0.0) via alibabacloud-gateway-spi:0.0.3
@@ -174,7 +140,6 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-
     <distributionManagement>
         <repository>
             <id>sonatype-nexus-staging</id>
@@ -187,7 +152,6 @@
             <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
         </snapshotRepository>
     </distributionManagement>
-
     <build>
         <plugins>
             <plugin>
@@ -212,8 +176,8 @@
                                 <include>.gitignore</include>
                             </includes>
                             <!-- define the steps to apply to those files -->
-                            <trimTrailingWhitespace/>
-                            <endWithNewline/>
+                            <trimTrailingWhitespace />
+                            <endWithNewline />
                             <indent>
                                 <tabs>true</tabs>
                                 <spacesPerTab>4</spacesPerTab>
@@ -222,10 +186,10 @@
                     </formats>
                     <!-- define a language-specific format -->
                     <java>
-                        <removeUnusedImports/>
-                        <forbidWildcardImports/>
-                        <formatAnnotations/>
-                        <importOrder/>
+                        <removeUnusedImports />
+                        <forbidWildcardImports />
+                        <formatAnnotations />
+                        <importOrder />
                         <!-- apply a specific flavor of google-java-format and reflow long strings -->
                         <googleJavaFormat>
                             <version>${google-java-format.version}</version>
@@ -301,19 +265,14 @@
                 <version>${maven-surefire-plugin.version}</version>
                 <configuration>
                     <argLine>@{argLine} ${argLine}</argLine>
-
                     <useFile>false</useFile>
                     <trimStackTrace>false</trimStackTrace>
-
                     <!-- Show test timing information -->
                     <reportFormat>plain</reportFormat>
-
                     <!-- Output test execution times in the logs -->
                     <redirectTestOutputToFile>false</redirectTestOutputToFile>
-
                     <!-- Ignore missing test patterns -->
                     <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
-
                     <!--
                         Backstop for a hung test fork: kill it after 30 minutes instead of
                         letting a stuck fork pin its reactor thread until the CI job timeout.
@@ -322,7 +281,6 @@
                         offending module in the build log rather than a silent hang.
                     -->
                     <forkedProcessTimeoutInSeconds>1800</forkedProcessTimeoutInSeconds>
-
                     <!--
                         Phase 0: redirect HarnessAgent's default JsonSession root into the
                         build directory so test runs don't pollute (or get polluted by)
@@ -412,7 +370,6 @@
             </plugin>
         </plugins>
     </build>
-
     <profiles>
         <profile>
             <id>release</id>
@@ -431,7 +388,6 @@
                             </execution>
                         </executions>
                     </plugin>
-
                     <plugin>
                         <groupId>org.sonatype.central</groupId>
                         <artifactId>central-publishing-maven-plugin</artifactId>
@@ -452,4 +408,11 @@
             </build>
         </profile>
     </profiles>
+    <url>https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-preview-20261128</url>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-agentscope-java.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-agentscope-java.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-preview-20261128</url>
+        <tag>v2.1.0-preview-20261128</tag>
+    </scm>
 </project>
