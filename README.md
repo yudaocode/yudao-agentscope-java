@@ -12,6 +12,17 @@ Harness 与 AgentRun、Daytona、E2B、Kubernetes 沙箱模块通过工作区权
 
 # yudao-agentscope-java
 
+## Maven 最新发布（2026-11-28）
+
+导入 `cn.iocoder.agentscope:agentscope-bom` 时按宿主选择版本。
+
+| 分支 | 目标环境 | 版本 | Maven 仓库 |
+| --- | --- | --- | --- |
+| `main` | Boot 3.5.15／4.2.0 共用，JDK 17、25 | `2.1.0-preview-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/agentscope/agentscope-bom/2.1.0-preview-20261128/agentscope-bom-2.1.0-preview-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/agentscope/agentscope-bom/2.1.0-preview-20261128/agentscope-bom-2.1.0-preview-20261128.pom) |
+| `main-jdk8` | Boot 2.7.18／JDK 8 | `2.1.0-jdk8-preview-20261128` | [Central](https://repo.maven.apache.org/maven2/cn/iocoder/agentscope/agentscope-bom/2.1.0-jdk8-preview-20261128/agentscope-bom-2.1.0-jdk8-preview-20261128.pom) · [阿里云](https://maven.aliyun.com/repository/public/cn/iocoder/agentscope/agentscope-bom/2.1.0-jdk8-preview-20261128/agentscope-bom-2.1.0-jdk8-preview-20261128.pom) |
+
+本分支的构建提交和变更记录见 [Git tag](https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-jdk8-preview-20261128) 与 [CHANGELOG-YUDAO.md](CHANGELOG-YUDAO.md)。
+
 yudao-agentscope-java 是 [AgentScope Java](https://github.com/agentscope-ai/agentscope-java) 的芋道社区兼容维护版本，并非官方发布。主要补充 **Spring Boot 2.x + JDK 8** 支持；`main` 以 JDK 17 为最低目标，由同一份核心和基础 starter 制品验证 Spring Boot 3.x、4.x 与 JDK 17、25，其他扩展仍需逐项验收。
 
 ## 仓库与版本线
@@ -23,14 +34,14 @@ yudao-agentscope-java 是 [AgentScope Java](https://github.com/agentscope-ai/age
 
 | 分支 | 目标环境 | 源码开发版本 | Maven Central | 状态 |
 | --- | --- | --- | --- | --- |
-| [`main`](https://github.com/yudaocode/yudao-agentscope-java/tree/main) | Boot 3.x / 4.x，JDK 17 / 25 | `2.1.0-SNAPSHOT` | [2.1.0-preview-20261120](https://central.sonatype.com/artifact/cn.iocoder.agentscope/agentscope-bom/2.1.0-preview-20261120) | 核心和基础 starter 已完成同 jar 四组合验证，其他扩展验收中 |
-| [`main-jdk8`](https://github.com/yudaocode/yudao-agentscope-java/tree/main-jdk8) | Boot 2.x，JDK 8 | `2.1.0-jdk8-SNAPSHOT` | [2.1.0-jdk8-preview-20261120](https://central.sonatype.com/artifact/cn.iocoder.agentscope/agentscope-bom/2.1.0-jdk8-preview-20261120) | 核心、基础与 DashScope starter 已通过 Boot 2.7/JDK 8 验证，其他扩展移植中 |
+| [`main`](https://github.com/yudaocode/yudao-agentscope-java/tree/main) | Boot 3.x / 4.x，JDK 17 / 25 | `2.1.0-SNAPSHOT` | [2.1.0-preview-20261128](https://central.sonatype.com/artifact/cn.iocoder.agentscope/agentscope-bom/2.1.0-preview-20261128) | 核心和基础 starter 已完成同 jar 四组合验证，其他扩展验收中 |
+| [`main-jdk8`](https://github.com/yudaocode/yudao-agentscope-java/tree/main-jdk8) | Boot 2.x，JDK 8 | `2.1.0-jdk8-SNAPSHOT` | [2.1.0-jdk8-preview-20261128](https://central.sonatype.com/artifact/cn.iocoder.agentscope/agentscope-bom/2.1.0-jdk8-preview-20261128) | 核心、基础与 DashScope starter 已通过 Boot 2.7/JDK 8 验证，其他扩展移植中 |
 
 AgentScope 的现代制品由 Boot 3/4 共用，版本不带 JDK 后缀。当前分支：**`main-jdk8`**。
 
 Maven groupId 为 **`cn.iocoder.agentscope`**，artifactId 和 Java 包名沿用官方。同一个应用只选择一条版本线，同一项目的模块使用同一版本；替换已有依赖时，也要移除对应官方 groupId 下的同类模块，避免重复类。
 
-Boot 2 / JDK 8 兼容版 [2.1.0-jdk8-preview-20261120](https://central.sonatype.com/artifact/cn.iocoder.agentscope/agentscope-bom/2.1.0-jdk8-preview-20261120) 已发布到 Maven Central。下面的 Maven 示例直接使用发布坐标。 本次包含基础 starter 和独立沙箱 SDK。Durable 开发模块和示例单独维护。发布版本按 `官方版本[-jdk数字][-preview]-YYYYMMDD` 命名；共用制品省略 JDK，未发布上游基线增加 preview，无同日序号。
+Boot 2 / JDK 8 兼容版 [2.1.0-jdk8-preview-20261128](https://central.sonatype.com/artifact/cn.iocoder.agentscope/agentscope-bom/2.1.0-jdk8-preview-20261128) 已发布到 Maven Central。下面的 Maven 示例直接使用发布坐标。 本次包含基础 starter 和独立沙箱 SDK。Durable 开发模块和示例单独维护。发布版本按 `官方版本[-jdk数字][-preview]-YYYYMMDD` 命名；共用制品省略 JDK，未发布上游基线增加 preview，无同日序号。
 
 2026-11-17 前一检查点 **69 模块完整串行 `clean install`** 已在原生 JDK8 上跑完：10,358 项，失败/错误均为 0，条件跳过 71 项。此前分批门禁继续保留；本次提供全默认范围的一次完整检查点，不包含仍被排除的可选扩展和真实平台账号验收。
 
@@ -57,7 +68,7 @@ RAG Simple 已加入默认构建。93 模块原生 JDK8 共 11,912 项，0 失�
 
 ```xml
 <properties>
-    <yudao-agentscope.version>2.1.0-jdk8-preview-20261120</yudao-agentscope.version>
+    <yudao-agentscope.version>2.1.0-jdk8-preview-20261128</yudao-agentscope.version>
     <!-- 继承 Boot 2.7 parent 时，覆盖其旧版 HTTP 组件管理 -->
     <httpclient5.version>5.6.5</httpclient5.version>
     <httpcore5.version>5.4.4</httpcore5.version>
