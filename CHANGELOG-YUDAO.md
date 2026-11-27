@@ -1,5 +1,12 @@
 # 芋道兼容版变更记录
 
+## 2.1.0-preview-20261128
+
+- 目标环境为 Spring Boot 3／4 和 JDK 17、25。
+- 更新 Durable 和 Harness。在 JDK 8 适配本地 Shell 进程回收及新版 HTTP 夹具。
+- 沿用上一批公开模块范围。Durable 及 Redis 的 Durable 事件适配从开发分支源码构建。
+- 上游提交 `5ef06fab959b`，兼容分支提交 `8e92f07544cd`。
+
 ## 2.1.0-preview-20261120 · 2026-11-20
 
 [Git tag](https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-preview-20261120) · [Maven Central BOM](https://central.sonatype.com/artifact/cn.iocoder.agentscope/agentscope-bom/2.1.0-preview-20261120)
