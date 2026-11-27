@@ -394,6 +394,7 @@ class JevToolGuardBenchmarkTest {
                         .name("refund-fixture")
                         .stateStore(new InMemoryAgentStateStore())
                         .workspace(workspace)
+                        .stateStore(new InMemoryAgentStateStore())
                         .threadJournalStore(new InMemoryThreadJournalStore())
                         .model(model)
                         .toolkit(toolkit)
