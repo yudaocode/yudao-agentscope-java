@@ -1,6 +1,8 @@
 services:
   postgres:
     image: postgres:17-alpine
+    tmpfs:
+      - "/var/lib/postgresql/data:rw,size=512m"
     environment:
       POSTGRES_USER: durable
       POSTGRES_PASSWORD: local_fixture
@@ -14,16 +16,18 @@ services:
       retries: 20
 
   nameserver:
-    image: apache/rocketmq:5.3.2
+    image: agentscope-rocketmq-lite:5.5.1
+    build: .
     command: ["sh", "mqnamesrv"]
     environment:
-      HEAP_OPTS: "-Xms96m -Xmx192m -Xmn64m"
+      JAVA_OPT_EXT: "-Xms96m -Xmx192m -XX:ActiveProcessorCount=4"
 
   broker:
-    image: apache/rocketmq:5.3.2
+    image: agentscope-rocketmq-lite:5.5.1
+    pull_policy: never
     command: ["sh", "mqbroker", "-n", "nameserver:9876", "-c", "/tmp/durable-broker.conf"]
     environment:
-      HEAP_OPTS: "-Xms256m -Xmx384m -Xmn128m -XX:MaxDirectMemorySize=512m -Dio.netty.allocator.numDirectArenas=4"
+      JAVA_OPT_EXT: "-Xms256m -Xmx384m -XX:MaxDirectMemorySize=512m -Dio.netty.allocator.numDirectArenas=4 -XX:ActiveProcessorCount=4"
     depends_on:
       - nameserver
     volumes:
@@ -37,10 +41,11 @@ services:
       retries: 20
 
   proxy:
-    image: apache/rocketmq:5.3.2
+    image: agentscope-rocketmq-lite:5.5.1
+    pull_policy: never
     command: ["sh", "mqproxy", "-n", "nameserver:9876", "-pc", "/tmp/durable-proxy.json"]
     environment:
-      HEAP_OPTS: "-Xms128m -Xmx256m -Xmn64m"
+      JAVA_OPT_EXT: "-Xms128m -Xmx256m -XX:ActiveProcessorCount=4"
       NAMESRV_ADDR: "nameserver:9876"
     depends_on:
       broker:
