@@ -1,5 +1,12 @@
 # 芋道兼容版变更记录
 
+## 2.1.0-jdk8-preview-20261202
+
+- 目标环境为 Spring Boot 2.7.18 和 JDK 8。
+- 同步 Durable 单写入者模型、Harness 子任务唤醒、OpenAI 流恢复与 AgentRun 沙箱状态解析。
+- Durable 和 Redis 的 Durable 事件适配沿用源码构建的发行范围。
+- 上游提交 `9cfeaad4bff6`，兼容分支提交 `d5d888beda87`。
+
 ## 2.1.0-jdk8-preview-20261128
 
 - 目标环境为 Spring Boot 2.7.18 和 JDK 8。

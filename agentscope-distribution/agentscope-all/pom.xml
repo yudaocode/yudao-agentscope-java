@@ -1,23 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--
-  ~ Copyright 2024-2026 the original author or authors.
-  ~
-  ~ Licensed under the Apache License, Version 2.0 (the "License");
-  ~ you may not use this file except in compliance with the License.
-  ~ You may obtain a copy of the License at
-  ~
-  ~     http://www.apache.org/licenses/LICENSE-2.0
-  ~
-  ~ Unless required by applicable law or agreed to in writing, software
-  ~ distributed under the License is distributed on an "AS IS" BASIS,
-  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  ~ See the License for the specific language governing permissions and
-  ~ limitations under the License.
--->
-
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>cn.iocoder.agentscope</groupId>
@@ -25,16 +7,13 @@
         <version>${revision}</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
-
     <artifactId>agentscope</artifactId>
     <packaging>jar</packaging>
     <name>AgentScope Java - All in One</name>
     <description>AgentScope: Agent-Oriented Programming for Building LLM Applications</description>
-
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-
     <dependencies>
         <!-- The aggregate includes the AgentScope adapters and resolves the Java 8 SDK transitively. -->
         <dependency>
@@ -47,210 +26,180 @@
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-harness</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-a2a-client</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-a2a-server</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-agui</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-chat-completions-web</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-agent-protocol</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-higress</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-training</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-jev</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-openai-decisions</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-model-openai</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-model-openai-official</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-model-gemini</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-model-anthropic</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-model-dashscope</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-model-ollama</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-mem0</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-reme</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-memory-bailian</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-rag-bailian</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-rag-dify</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-rag-ragflow</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-rag-haystack</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-rag-simple</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-scheduler-common</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-scheduler-xxl-job</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-scheduler-quartz</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-mysql</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-postgresql</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-jdbc</artifactId>
@@ -259,231 +208,142 @@
         </dependency>
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-durable-adapter-harness-agentscope</artifactId>
-            <scope>compile</scope>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-durable-adapter-claude</artifactId>
-            <scope>compile</scope>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-durable-adapter-agui</artifactId>
-            <scope>compile</scope>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-durable-worker</artifactId>
-            <scope>compile</scope>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-extensions-durable-http</artifactId>
-            <scope>compile</scope>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-extensions-durable-sandbox</artifactId>
-            <scope>compile</scope>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-extensions-durable-rocketmq</artifactId>
-            <scope>compile</scope>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-extensions-durable-objects</artifactId>
-            <scope>compile</scope>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-extensions-durable-mcp</artifactId>
-            <scope>compile</scope>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-extensions-durable-jdbc</artifactId>
-            <scope>compile</scope>
-            <optional>true</optional>
-        </dependency>
-
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-redis</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-mongodb</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-studio</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-nacos-a2a</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-nacos-prompt</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-nacos-skill</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-skill-git-repository</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-skill-mysql-repository</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-channel-common</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-channel-dingtalk</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-channel-feishu</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-channel-github</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-channel-gitlab</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-channel-weixin</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-channel-wecom</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-oss</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-cos</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-sandbox-kubernetes</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-sandbox-agentrun</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-sandbox-daytona</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-skill-postgresql-repository</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-extensions-sandbox-e2b</artifactId>
             <scope>compile</scope>
             <optional>true</optional>
         </dependency>
-
         <!-- A2A registration and discovery use the Java 8 Nacos client at runtime. -->
         <dependency>
             <groupId>com.alibaba.nacos</groupId>
             <artifactId>nacos-client</artifactId>
         </dependency>
-
         <!-- MinIO SDK required by the durable S3 object store public API -->
-        <dependency>
-            <groupId>io.minio</groupId>
-            <artifactId>minio</artifactId>
-        </dependency>
-
         <!-- Model Context Protocol (MCP) SDK: core + Jackson 2 binding -->
         <dependency>
             <groupId>cn.iocoder.spring-ai</groupId>
@@ -493,65 +353,54 @@
             <groupId>cn.iocoder.spring-ai</groupId>
             <artifactId>spring-ai-mcp-json-jackson2-compat</artifactId>
         </dependency>
-
         <!-- SLF4J API -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
         </dependency>
-
         <!-- Reactor Core for Flux/Mono -->
         <dependency>
             <groupId>io.projectreactor</groupId>
             <artifactId>reactor-core</artifactId>
         </dependency>
-
         <dependency>
             <groupId>io.projectreactor.netty</groupId>
             <artifactId>reactor-netty-http</artifactId>
         </dependency>
-
         <dependency>
             <groupId>io.netty</groupId>
             <artifactId>netty-codec-http2</artifactId>
         </dependency>
-
         <!-- Victools JSON Schema Generator for structured output -->
         <dependency>
             <groupId>com.github.victools</groupId>
             <artifactId>jsonschema-generator</artifactId>
         </dependency>
-
         <!-- Victools JSON Schema Module for Jackson annotations support -->
         <dependency>
             <groupId>com.github.victools</groupId>
             <artifactId>jsonschema-module-jackson</artifactId>
         </dependency>
-
         <!-- JSON Schema Validator for tool input validation -->
         <dependency>
             <groupId>com.networknt</groupId>
             <artifactId>json-schema-validator</artifactId>
         </dependency>
-
         <!-- Jackson for JSON serialization/deserialization -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
         </dependency>
-
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-annotations</artifactId>
         </dependency>
-
         <!-- Jackson Java 8 Date/Time support (LocalDateTime, Instant, etc.) -->
         <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-jsr310</artifactId>
         </dependency>
     </dependencies>
-
     <build>
         <plugins>
             <plugin>
@@ -572,12 +421,12 @@
                                 <includes>
                                     <include>cn.iocoder.agentscope:agentscope-core</include>
                                     <include>cn.iocoder.agentscope:agentscope-harness</include>
-                                    <include>cn.iocoder.agentscope:agentscope-durable-*</include>
+
                                     <include>cn.iocoder.agentscope:agentscope-extensions-*</include>
                                 </includes>
                             </artifactSet>
                             <transformers>
-                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
                             </transformers>
                         </configuration>
                     </execution>
@@ -624,5 +473,27 @@
             </plugin>
         </plugins>
     </build>
-
+    <url>https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-jdk8-preview-20261202</url>
+    <licenses>
+        <license>
+            <name>Apache 2.0</name>
+            <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <id>AgentScopeTeam</id>
+            <name>AgentScopeTeam</name>
+            <email>agentscope.team@gmail.com</email>
+            <organization>Alibaba</organization>
+            <organizationUrl>https://agentscope.io</organizationUrl>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-agentscope-java.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-agentscope-java.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-jdk8-preview-20261202</url>
+        <tag>v2.1.0-jdk8-preview-20261202</tag>
+    </scm>
 </project>

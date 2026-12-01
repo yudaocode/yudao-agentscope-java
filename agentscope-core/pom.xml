@@ -1,19 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<!--
-  ~ Copyright 2024-2026 the original author or authors.
-  ~
-  ~ Licensed under the Apache License, Version 2.0 (the "License");
-  ~ you may not use this file except in compliance with the License.
-  ~ You may obtain a copy of the License at
-  ~
-  ~     http://www.apache.org/licenses/LICENSE-2.0
-  ~
-  ~ Unless required by applicable law or agreed to in writing, software
-  ~ distributed under the License is distributed on an "AS IS" BASIS,
-  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  ~ See the License for the specific language governing permissions and
-  ~ limitations under the License.
--->
+<?xml version='1.0' encoding='utf-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
@@ -22,11 +7,9 @@
         <version>${revision}</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
-
     <name>AgentScope Java - Core</name>
     <artifactId>agentscope-core</artifactId>
     <description>AgentScope Core</description>
-
     <properties>
         <java.version>8</java.version>
         <maven.compiler.source>8</maven.compiler.source>
@@ -41,10 +24,8 @@
         <maven-javadoc-plugin.version>3.5.0</maven-javadoc-plugin.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <argLine>-Xms512m -Xmx1024m</argLine>
-
         <central.publishing.maven.version>0.7.0</central.publishing.maven.version>
     </properties>
-
     <dependencies>
         <!-- Reactor Core for Flux/Mono -->
         <dependency>
@@ -55,42 +36,35 @@
             <groupId>io.projectreactor.netty</groupId>
             <artifactId>reactor-netty-http</artifactId>
         </dependency>
-
         <!-- Jackson for JSON serialization/deserialization -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
         </dependency>
-
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-annotations</artifactId>
         </dependency>
-
         <!-- Victools JSON Schema Generator for structured output -->
         <dependency>
             <groupId>com.github.victools</groupId>
             <artifactId>jsonschema-generator</artifactId>
         </dependency>
-
         <!-- Victools JSON Schema Module for Jackson annotations support -->
         <dependency>
             <groupId>com.github.victools</groupId>
             <artifactId>jsonschema-module-jackson</artifactId>
         </dependency>
-
         <!-- Jackson Java 8 Date/Time support -->
         <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-jsr310</artifactId>
         </dependency>
-
         <!-- SLF4J API -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
         </dependency>
-
         <!-- Model Context Protocol (MCP) SDK: core + Jackson 2 binding -->
         <dependency>
             <groupId>cn.iocoder.spring-ai</groupId>
@@ -100,7 +74,6 @@
             <groupId>cn.iocoder.spring-ai</groupId>
             <artifactId>spring-ai-mcp-json-jackson2-compat</artifactId>
         </dependency>
-
         <!-- OkHttp for HTTP client -->
         <dependency>
             <groupId>com.squareup.okhttp3</groupId>
@@ -116,19 +89,16 @@
             <groupId>com.networknt</groupId>
             <artifactId>json-schema-validator</artifactId>
         </dependency>
-
         <dependency>
             <groupId>org.yaml</groupId>
             <artifactId>snakeyaml</artifactId>
         </dependency>
-
         <!-- Bash AST parsing belongs to the separate Harness module. Its Java11+
              tree-sitter dependencies are not needed by the core source/API. -->
         <dependency>
             <groupId>io.opentelemetry</groupId>
             <artifactId>opentelemetry-api</artifactId>
         </dependency>
-
         <dependency>
             <groupId>io.opentelemetry.instrumentation</groupId>
             <artifactId>opentelemetry-reactor-3.1</artifactId>
@@ -143,36 +113,30 @@
             <artifactId>opentelemetry-sdk-testing</artifactId>
             <scope>test</scope>
         </dependency>
-
         <!-- ===== Harness-merged dependencies ===== -->
-
         <!-- YAML parsing for subagent / tools.json config -->
         <dependency>
             <groupId>com.fasterxml.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-yaml</artifactId>
         </dependency>
-
         <!-- Commons Compress for secure tar archive extraction in sandbox snapshots -->
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-compress</artifactId>
             <version>1.27.1</version>
         </dependency>
-
         <!-- SQLite for best-effort local workspace index -->
         <dependency>
             <groupId>org.xerial</groupId>
             <artifactId>sqlite-jdbc</artifactId>
             <version>3.47.1.0</version>
         </dependency>
-
         <!-- Redis snapshot backend (optional: only needed when using RedisSandboxExecutionGuard) -->
         <dependency>
             <groupId>redis.clients</groupId>
             <artifactId>jedis</artifactId>
             <optional>true</optional>
         </dependency>
-
         <!-- Alibaba Cloud OSS snapshot backend (optional: only needed when using OssSnapshotSpec) -->
         <dependency>
             <groupId>com.aliyun.oss</groupId>
@@ -180,7 +144,6 @@
             <version>3.18.5</version>
             <optional>true</optional>
         </dependency>
-
         <!-- Optional sandbox stores (io.agentscope.harness.agent.sandbox.impl.*) -->
         <dependency>
             <groupId>io.fabric8</groupId>
@@ -192,7 +155,6 @@
             <artifactId>protobuf-java</artifactId>
             <optional>true</optional>
         </dependency>
-
         <dependency>
             <groupId>io.fabric8</groupId>
             <artifactId>kubernetes-server-mock</artifactId>
@@ -210,8 +172,16 @@
             <artifactId>logback-classic</artifactId>
             <scope>test</scope>
         </dependency>
-    <dependency><groupId>cn.iocoder.spring-ai</groupId><artifactId>spring-ai-jdk-http-compat</artifactId></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-java8-compat</artifactId><version>${revision}</version></dependency></dependencies>
-
+        <dependency>
+            <groupId>cn.iocoder.spring-ai</groupId>
+            <artifactId>spring-ai-jdk-http-compat</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.iocoder.agentscope</groupId>
+            <artifactId>agentscope-java8-compat</artifactId>
+            <version>${revision}</version>
+        </dependency>
+    </dependencies>
     <build>
         <resources>
             <!-- Non-filtered default, excluding the version file so this block never writes the
@@ -276,7 +246,7 @@
                                         <!-- A single '$' is enough to detect the unmapped
                                              ${project.version} placeholder: the filtered file is
                                              just 'version=2.0.3-SNAPSHOT' and contains none. -->
-                                        <resourcecontains resource="${project.build.outputDirectory}/META-INF/agentscope/version.properties" substring="$"/>
+                                        <resourcecontains resource="${project.build.outputDirectory}/META-INF/agentscope/version.properties" substring="$" />
                                     </condition>
                                 </fail>
                             </target>
@@ -306,4 +276,27 @@
             </plugin>
         </plugins>
     </build>
+    <url>https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-jdk8-preview-20261202</url>
+    <licenses>
+        <license>
+            <name>Apache 2.0</name>
+            <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <id>AgentScopeTeam</id>
+            <name>AgentScopeTeam</name>
+            <email>agentscope.team@gmail.com</email>
+            <organization>Alibaba</organization>
+            <organizationUrl>https://agentscope.io</organizationUrl>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:https://github.com/yudaocode/yudao-agentscope-java.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/yudaocode/yudao-agentscope-java.git</developerConnection>
+        <url>https://github.com/yudaocode/yudao-agentscope-java/tree/v2.1.0-jdk8-preview-20261202</url>
+        <tag>v2.1.0-jdk8-preview-20261202</tag>
+    </scm>
 </project>
