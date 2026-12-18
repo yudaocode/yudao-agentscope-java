@@ -321,8 +321,6 @@ class WorkspaceTaskRepositoryTest {
                                 null,
                                 null,
                                 null,
-                                "--release",
-                                "17",
                                 "-classpath",
                                 System.getProperty("java.class.path"),
                                 "-d",
