@@ -1,6 +1,6 @@
 <!-- YUDAO-COMPATIBILITY-INTRO-BEGIN -->
 
-JDK 8 全量回归（2026-12-18）覆盖 105 个模块，修复后分批安装通过，14,568 项通过、142 项跳过。移除 Harness 测试中的 Java 17 编译参数。使用配套 Spring AI HTTP 兼容层的取消死锁修复，Kubernetes 沙箱模块 115 项测试通过，聚合包已安装。本批使用测试夹具，未连接生产集群。
+JDK 8 全量回归（2026-12-18）覆盖 105 个模块，修复后分批安装通过，默认构建 14,558 项通过、142 项跳过。移除 Harness 测试中的 Java 17 编译参数。使用配套 Spring AI HTTP 兼容层的取消死锁修复，Kubernetes 沙箱模块 115 项测试通过，聚合包已安装。本批使用测试夹具，未连接生产集群。另跑 Durable 的 Alibaba AI 适配器 8 项和 Boot 2 消费测试 2 项，全部通过。
 
 Docker Sandbox 在 JDK 8、17、25 的非 root 容器冷恢复验证中保留了 POSIX 文件模式和脚本可执行位。
 
