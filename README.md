@@ -16,6 +16,12 @@ Harness 与 AgentRun、Daytona、E2B、Kubernetes 沙箱模块通过工作区权
 
 # yudao-agentscope-java
 
+## 五库组合使用（开发分支，尚未发布）
+
+A2A 通过 Maven 传递引入 `cn.iocoder.langchain4j:langchain4j-mutiny-zero-compat:1.26.0-jdk8-preview-20261218`，保留原有 `mutiny.zero` 包名与 Java 8 Flow 接口。无需引入 LangChain4j 核心或 A2A 适配器。手动复制 JAR 时需一并提供该兼容包及其依赖。
+
+使用 OpenAI 官方模型或向量扩展时，请搭配使用 OpenAI SDK 5.0.1 的 Spring AI 开发分支。手动导入 BOM 时，将该分支的 `spring-ai-bom` 放在 Boot 2 BOM 之前。
+
 ## Maven 最新发布（2026-12-18）
 
 按宿主环境选择 `cn.iocoder.agentscope:agentscope-bom` 版本。

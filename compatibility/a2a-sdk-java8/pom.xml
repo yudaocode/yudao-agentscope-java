@@ -33,6 +33,12 @@
     </properties>
 
     <dependencies>
+        <!-- Use the standalone Java 8 Flow backport, not LangChain4j core or its A2A adapter. -->
+        <dependency>
+            <groupId>cn.iocoder.langchain4j</groupId>
+            <artifactId>langchain4j-mutiny-zero-compat</artifactId>
+            <version>1.26.0-jdk8-preview-20261218</version>
+        </dependency>
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-java8-compat</artifactId>
