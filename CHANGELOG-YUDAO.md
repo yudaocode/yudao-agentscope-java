@@ -1,7 +1,12 @@
 # 芋道兼容版变更记录
 
-## 未发布 · 2026-12-18
+## 2.1.0-jdk8-preview-20261218
 
+- 目标环境为 Spring Boot 2.7.18 和 JDK 8。
+- Durable 和 Redis 的 Durable 事件适配沿用源码构建的发行范围。
+- 上游提交 `eac76b3fcb67`，兼容分支提交 `311e7fb0b8cf`。
+- 增加 `agentscope-extensions-a2ui`，纳入聚合包与 BOM。
+- 已从 Maven Central 逐一回读主 JAR 与 POM，SHA-256 均与签名清单一致。
 - JDK 8 全量回归（2026-12-18）覆盖 105 个模块，修复后分批安装通过，默认构建 14,558 项通过、142 项跳过。移除 Harness 测试中的 Java 17 编译参数。使用配套 Spring AI HTTP 兼容层的取消死锁修复，Kubernetes 沙箱模块 115 项测试通过，聚合包已安装。另跑 Durable 的 Alibaba AI 适配器 8 项和 Boot 2 消费测试 2 项，全部通过。启用 `-Ddocker.it=true` 后，真实容器文件传输、非 root 工作区权限恢复及记忆归档三组共 28 项通过，其中 12 项为默认跳过项。去重后14,570 项通过、130 项跳过。
 
 - 同步上游 `eac76b3fc`。2.1.0 开发版已回归 Durable 存储、Worker 和 RocketMQ 调度逻辑。RocketMQ 使用测试夹具。原 `agentscope-extensions-durable-http` 的协议实现已迁入 `agentscope-durable-runtime`，包名改为 `io.agentscope.durable.http`。服务端用 WebMVC 或 WebFlux starter 显式注册路由和授权策略，见 [Boot 2 示例](compatibility-tests/boot2-durable)。JDK 8 分支适配了 Durable Web 自动配置和 OpenAI Java SDK 5.0.1，部分 JFR 诊断事件改用 java.util.logging，未提供完整 JFR 事件。Durable 的 Spring AI 适配器需要先安装芋道 Spring AI `2.1.2-jdk8-SNAPSHOT`，可选的 `-Pdurable-saa` 还需要芋道 Alibaba AI `2.1.0.2-jdk8-SNAPSHOT`。两组适配器测试分别通过 12 和 8 项。
