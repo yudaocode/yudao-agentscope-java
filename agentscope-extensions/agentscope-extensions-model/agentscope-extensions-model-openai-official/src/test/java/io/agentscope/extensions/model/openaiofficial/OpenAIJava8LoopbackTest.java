@@ -94,7 +94,7 @@ class OpenAIJava8LoopbackTest {
                                             .build());
             assertEquals(
                     "你好 Java8",
-                    response.output().get(0).asMessage().content().get(0).asOutputText().text());
+                    response.outputOrThrow().get(0).asMessage().contentOrThrow().get(0).asOutputText().textOrThrow());
             assertEquals("/v1/responses", path.get());
             assertEquals("Bearer test-key", authorization.get());
             JsonNode request = new ObjectMapper().readTree(body.get());
@@ -156,7 +156,7 @@ class OpenAIJava8LoopbackTest {
                                 .filter(
                                         com.openai.models.responses.ResponseStreamEvent
                                                 ::isOutputTextDelta)
-                                .map(value -> value.asOutputTextDelta().delta())
+                                .map(value -> value.asOutputTextDelta().deltaOrThrow())
                                 .collect(java.util.stream.Collectors.joining());
                 assertEquals("你好 Java8", text);
             }

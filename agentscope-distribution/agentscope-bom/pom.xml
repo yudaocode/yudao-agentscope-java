@@ -135,9 +135,417 @@
 
             <dependency>
                 <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-harness</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- Durable: neutral runtime, native adapter and optional providers -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-durable-adapter-harness-agentscope</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-durable-adapter-harness-spring-ai</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-durable-adapter-claude</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-durable-adapter-agui</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-durable-worker</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-durable-sandbox</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-durable-rocketmq</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-durable-objects</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-durable-mcp</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-durable-runtime</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-durable-jdbc</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope All -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions A2A Client -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-a2a-client</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions A2A Server -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-a2a-server</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions AGUI -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-agui</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions A2UI -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-a2ui</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Chat Completions Web -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-chat-completions-web</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Agent Protocol Tasks -->
+
+
+            <!-- AgentScope Extensions Mem0 -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-mem0</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Reme -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-reme</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Bailian Long Term Memory -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-memory-bailian</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Rag Bailian -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-rag-bailian</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Rag Dify -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-rag-dify</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Rag RagFlow -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-rag-ragflow</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Rag HayStack -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-rag-haystack</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Rag Simple -->
+
+
+            <!-- AgentScope Extensions Scheduler Common -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-scheduler-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Scheduler XXL Job -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-scheduler-xxl-job</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Scheduler Quartz -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-scheduler-quartz</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Redis (AgentStateStore + BaseStore + Sandbox) -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-redis</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions MySQL (AgentStateStore + JdbcStore) -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-mysql</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions OSS (AgentStateStore + BaseStore) -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-oss</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions COS (AgentStateStore + BaseStore) -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-cos</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions PostgreSql (AgentStateStore + BaseStore) -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-postgresql</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions MongoDB (AgentStateStore) -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-mongodb</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions JDBC (shared dialect layer for MySQL/PostgreSQL stores) -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-jdbc</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Sandbox -->
+
+
+
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-sandbox-e2b</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Extensions Studio -->
+
+
+            <!-- AgentScope Higress Extension -->
+
+
+            <!-- AgentScope Git Skill Repository Extension -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-skill-git-repository</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Channel Extensions -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-channel-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-channel-dingtalk</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-channel-feishu</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-channel-wecom</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-channel-github</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-channel-gitlab</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-channel-weixin</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Training Extension -->
+
+
+            <!-- AgentScope Jev Extension -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-jev</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope OpenAI Decisions Extension -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-openai-decisions</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope OpenAI Model Extension -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-model-openai</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-model-openai-official</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-model-gemini</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-model-anthropic</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
                 <artifactId>agentscope-extensions-model-dashscope</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-model-ollama</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Micronaut Extension -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-micronaut-extension</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Quarkus Extension -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-quarkus-extension</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Quarkus Extension Deployment -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-quarkus-extension-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Nacos Extension -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-nacos-a2a</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-nacos-prompt</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-extensions-nacos-skill</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Nacos Spring Boot Starter -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-nacos-spring-boot-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope A2A Spring Boot Starter -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-a2a-spring-boot-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+
+
+            <!-- AgentScope AGUI Spring Boot Starter -->
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-durable-webflux-spring-boot-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-durable-webmvc-spring-boot-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.iocoder.agentscope</groupId>
+                <artifactId>agentscope-agui-spring-boot-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- AgentScope Spring Boot Starter -->
             <dependency>
                 <groupId>cn.iocoder.agentscope</groupId>
                 <artifactId>agentscope-spring-boot-starter</artifactId>
@@ -150,52 +558,32 @@
                 <version>${project.version}</version>
             </dependency>
 
-            <dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-java8-compat</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-runtime-sandbox-core</artifactId><version>${revision}</version></dependency>            <dependency>
-                <groupId>cn.iocoder.agentscope</groupId>
-                <artifactId>agentscope-extensions-model-openai</artifactId>
-                <version>${project.version}</version>
-            </dependency>
+            <dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-java8-compat</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-runtime-sandbox-core</artifactId><version>${revision}</version></dependency>
             <dependency>
                 <groupId>cn.iocoder.agentscope</groupId>
                 <artifactId>agentscope-openai-spring-boot-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
-            <dependency>
-                <groupId>cn.iocoder.agentscope</groupId>
-                <artifactId>agentscope-extensions-model-ollama</artifactId>
-                <version>${project.version}</version>
-            </dependency>
+
             <dependency>
                 <groupId>cn.iocoder.agentscope</groupId>
                 <artifactId>agentscope-ollama-spring-boot-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
-            <dependency>
-                <groupId>cn.iocoder.agentscope</groupId>
-                <artifactId>agentscope-extensions-model-anthropic</artifactId>
-                <version>${project.version}</version>
-            </dependency>
+
             <dependency>
                 <groupId>cn.iocoder.agentscope</groupId>
                 <artifactId>agentscope-anthropic-spring-boot-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
-            <dependency>
-                <groupId>cn.iocoder.agentscope</groupId>
-                <artifactId>agentscope-extensions-model-gemini</artifactId>
-                <version>${project.version}</version>
-            </dependency>
+
             <dependency>
                 <groupId>cn.iocoder.agentscope</groupId>
                 <artifactId>agentscope-gemini-spring-boot-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
-<dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-harness</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-agui</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-jdbc</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-redis</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-mongodb</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-mysql</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-postgresql</artifactId><version>${project.version}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-mem0</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-memory-bailian</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-reme</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-rag-bailian</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-rag-dify</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-rag-haystack</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-rag-ragflow</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-scheduler-common</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-scheduler-quartz</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-oss</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-cos</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-skill-git-repository</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-skill-mysql-repository</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-skill-postgresql-repository</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-model-openai-official</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-chat-completions-web</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-openai-official-spring-boot-starter</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-agui-spring-boot-starter</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-chat-completions-web-starter</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-scheduler-xxl-job</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-nacos-prompt</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-nacos-skill</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-jev</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-openai-decisions</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-jev-spring-boot-starter</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-openai-decisions-spring-boot-starter</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-channel-common</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-channel-dingtalk</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-channel-feishu</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-channel-github</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-channel-gitlab</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-channel-wecom</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-channel-weixin</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-durable-runtime</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-durable-worker</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-durable-adapter-harness-agentscope</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-durable-adapter-claude</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-durable-adapter-agui</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-durable-jdbc</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-durable-http</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-durable-sandbox</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-durable-rocketmq</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-durable-objects</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-durable-mcp</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-sandbox-e2b</artifactId><version>${revision}</version></dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope</artifactId>
-            <version>${revision}</version>
-        </dependency>
+<dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-skill-mysql-repository</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-extensions-skill-postgresql-repository</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-openai-official-spring-boot-starter</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-chat-completions-web-starter</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-jev-spring-boot-starter</artifactId><version>${revision}</version></dependency><dependency><groupId>cn.iocoder.agentscope</groupId><artifactId>agentscope-openai-decisions-spring-boot-starter</artifactId><version>${revision}</version></dependency>
+
         <dependency>
             <groupId>cn.iocoder.agentscope</groupId>
             <artifactId>agentscope-a2a-sdk-java8</artifactId>
@@ -206,31 +594,11 @@
             <artifactId>agentscope-a2a-cdi-java8</artifactId>
             <version>${revision}</version>
         </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-extensions-a2a-client</artifactId>
-            <version>${revision}</version>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-extensions-a2a-server</artifactId>
-            <version>${revision}</version>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-extensions-nacos-a2a</artifactId>
-            <version>${revision}</version>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-a2a-spring-boot-starter</artifactId>
-            <version>${revision}</version>
-        </dependency>
-        <dependency>
-            <groupId>cn.iocoder.agentscope</groupId>
-            <artifactId>agentscope-nacos-spring-boot-starter</artifactId>
-            <version>${revision}</version>
-        </dependency>
+
+
+
+
+
     </dependencies>
     </dependencyManagement>
 

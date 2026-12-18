@@ -4,7 +4,9 @@ Docker Sandbox 在 JDK 8、17、25 的非 root 容器冷恢复验证中保留了
 
 发版记录见[芋道变更日志](CHANGELOG-YUDAO.md)。
 
-上游源码已对齐至 `5ef06fab9`。 本轮在 JDK 8 验证 POSIX Shell 进程树清理、Docker 工作区及 Durable 恢复。安装包已在 Boot 2.7.18／原生 JDK 8 通过 Ollama 工具与文本回归。
+2.1.0 开发版已回归 Durable 存储、Worker 和 RocketMQ 调度逻辑。RocketMQ 使用测试夹具。原 `agentscope-extensions-durable-http` 的协议实现已迁入 `agentscope-durable-runtime`，包名改为 `io.agentscope.durable.http`。服务端用 WebMVC 或 WebFlux starter 显式注册路由和授权策略，见 [Boot 2 示例](compatibility-tests/boot2-durable)。JDK 8 分支适配了 Durable Web 自动配置和 OpenAI Java SDK 5.0.1，部分 JFR 诊断事件改用 java.util.logging，未提供完整 JFR 事件。Durable 的 Spring AI 适配器需要先安装芋道 Spring AI `2.1.2-jdk8-SNAPSHOT`，可选的 `-Pdurable-saa` 还需要芋道 Alibaba AI `2.1.0.2-jdk8-SNAPSHOT`。两组适配器测试分别通过 12 和 8 项。
+
+上游源码已对齐至 `eac76b3fc`。 上一轮在 JDK 8 验证 POSIX Shell 进程树清理、Docker 工作区及 Durable 恢复。安装包已在 Boot 2.7.18／原生 JDK 8 通过 Ollama 工具与文本回归。
 Harness 与 AgentRun、Daytona、E2B、Kubernetes 沙箱模块通过工作区权限保留和子 Agent 等待逻辑定向回归。
 
 > 版本命名：保留当前源码基线的官方版本号；共用现代制品不加 JDK 后缀，隔离维护的兼容路线添加 `jdk8` / `jdk17` / `jdk25`。开发版本使用 SNAPSHOT。JDK 路线后缀不等于最低字节码版本，框架依赖仍按 Boot 版本选择。
@@ -64,7 +66,7 @@ RAG Simple 已加入默认构建。93 模块原生 JDK8 共 11,912 项，0 失�
 
 此前 93 模块源码检查点覆盖 75 个运行库：核心、Harness、AG-UI、独立 runtime-sandbox、DashScope/OpenAI/OpenAI 官方 Responses/Ollama/Anthropic/Gemini 及其 starter、AG-UI MVC/WebFlux starter、Chat Completions Web SDK 与 starter，以及 JDBC/MySQL/PostgreSQL/Redis/MongoDB 存储，OSS/COS 对象存储、Git/MySQL/PostgreSQL 技能仓库，以及 Mem0/百炼/ReMe Memory、百炼/Dify/Haystack/RAGFlow RAG 与 Quartz/XXL-Job 调度。已纳入真实 JDK 8 回归；其余扩展源码保留，未列入兼容 BOM。详细接入方式见 [Java 8 使用说明](JAVA8-COMPATIBILITY.md)。
 
-使用本地构建的 SNAPSHOT 时，Durable 可按需引入 `agentscope-durable-runtime`、`agentscope-durable-worker` 或 `agentscope-extensions-durable-jdbc` / `-http` 等（同 groupId、由 BOM 管理）。`LocalBackend.open(Paths.get("./data/durable"))` 提供 SQLite 和不可变文件存储；业务保存并关闭返回的 `SessionBackend`。不要在 JDK8 业务源码中直接使用上游示例里的 `var`、`record` 或 `List.of`。完整原生 Boot2 示例见 [boot2-durable](compatibility-tests/boot2-durable)。对象存储的 MinIO/OSS SDK 为可选依赖，使用对应后端时需自行按 BOM 引入。
+使用本地构建的 SNAPSHOT 时，Durable 可按需引入 `agentscope-durable-runtime`、`agentscope-durable-worker` 或 `agentscope-extensions-durable-jdbc`、`agentscope-durable-webmvc-spring-boot-starter` 或 `agentscope-durable-webflux-spring-boot-starter` 等（同 groupId、由 BOM 管理）。`LocalBackend.open(Paths.get("./data/durable"))` 提供 SQLite 和不可变文件存储；业务保存并关闭返回的 `SessionBackend`。不要在 JDK8 业务源码中直接使用上游示例里的 `var`、`record` 或 `List.of`。完整原生 Boot2 示例见 [boot2-durable](compatibility-tests/boot2-durable)。对象存储的 MinIO/OSS SDK 为可选依赖，使用对应后端时需自行按 BOM 引入。
 
 ```xml
 <properties>
@@ -213,7 +215,7 @@ AgentScope Java 2.0 is a production-ready framework for building distributed, en
 ## News
 <!-- BEGIN NEWS -->
 - **[2026-11] `v2.0.5`:** Maintenance release backporting fixes for state persistence, tool-call argument handling, context compaction, memory durability, skills, and sandboxes; updates the default Anthropic and Gemini models. [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.5)
-- **[2026-11] `2.1` Durable (in development):** Introduces durable execution for long-running tasks with persistent Turns, ordered queues, steering/injection, pause/resume, failure recovery, and asynchronous sandbox execution. [Docs](https://java.agentscope.io/dev/en/docs/harness/durable)
+- **[2026-11] `2.1` Durable (in development):** Introduces durable execution for long-running tasks with persistent Turns, ordered queues, steering/injection, pause/resume, failure recovery, and asynchronous sandbox execution. [Docs](https://java.agentscope.io/dev/en/docs/durable/index)
 - **[2026-10] `v2.0.4`:** Adds OpenAI Responses API support, a redesigned AgentScope Service, new channel and storage integrations, and stronger isolation for concurrent agent runs, tools, and skills. [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.4)
 - **[2026-09] `v2.0.3`:** Adds Anthropic prompt caching, the `deliver_artifact` tool, `FinalAnswerFilterMiddleware`, state versioning and optimistic concurrency primitives, and `AgentProtocolEventBus`; overhauls the console transcript. [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.3)
 - **[2026-09] `v2.0.2`:** Routes tasks through `AgentFactory`, improves RuntimeContext propagation, forwards the full remote subagent event stream, and decouples `TaskStore` from execution workspace management. [Release Notes](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.2)

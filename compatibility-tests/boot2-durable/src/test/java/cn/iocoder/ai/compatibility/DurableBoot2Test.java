@@ -20,7 +20,6 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.sun.net.httpserver.HttpServer;
 import io.agentscope.durable.DurableJson;
 import io.agentscope.durable.DurableRuntime;
 import io.agentscope.durable.DurableTypes.SessionKey;
@@ -28,10 +27,9 @@ import io.agentscope.durable.DurableTypes.SessionSpec;
 import io.agentscope.durable.DurableTypes.ThreadBinding;
 import io.agentscope.durable.SessionBackend;
 import io.agentscope.durable.store.ObjectStore.Reference;
-import io.agentscope.extensions.durable.http.HttpSessionBackend;
-import io.agentscope.extensions.durable.http.SessionBackendHandler;
+import io.agentscope.durable.http.HttpSessionBackend;
+import io.agentscope.extensions.durable.webmvc.DurableWebMvc;
 import io.agentscope.extensions.durable.jdbc.LocalBackend;
-import java.net.InetSocketAddress;
 import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -39,13 +37,15 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.io.TempDir;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.web.servlet.function.RouterFunction;
+import org.springframework.web.servlet.function.ServerResponse;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -94,31 +94,34 @@ class DurableBoot2Test {
     @Test
     void installedHttpBridgeCallsTheBoot2LocalBackend() {
         assertEquals("1.8", System.getProperty("java.specification.version"));
-        runner().run(context -> {
+        try (ConfigurableApplicationContext context = new SpringApplicationBuilder(WebApp.class)
+                .properties("server.address=127.0.0.1", "server.port=0", "durable.test.dir=" + directory)
+                .run()) {
             SessionBackend backend = context.getBean(SessionBackend.class);
-            HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-            ExecutorService workers = Executors.newCachedThreadPool();
-            server.setExecutor(workers);
-            server.createContext("/backend", new SessionBackendHandler(backend,
-                    (exchange, operation, session) -> {
-                        if (session != null && !"tenant-native8".equals(session.namespace())) {
-                            throw new IllegalArgumentException("Fixture namespace required");
-                        }
-                    }));
-            server.start();
+            String port = context.getEnvironment().getRequiredProperty("local.server.port");
             try (SessionBackend remote = new HttpSessionBackend(URI.create(
-                    "http://127.0.0.1:" + server.getAddress().getPort() + "/backend"))) {
+                    "http://127.0.0.1:" + port + "/backend"))) {
                 SessionKey key = new SessionKey("tenant-native8", "http-session");
                 remote.create(new SessionSpec(key, new ThreadBinding("fixture", "v1", "1"),
                         DurableJson.value(Collections.singletonMap("message", "HTTP你好"))));
                 assertEquals(key, remote.session(key).key());
                 assertEquals("HTTP你好", backend.session(key).metadata().path("message").asText());
-            } finally {
-                server.stop(0);
-                workers.shutdownNow();
-                assertTrue(workers.awaitTermination(5, TimeUnit.SECONDS));
             }
-        });
+        }
+    }
+
+    /** @author 芋道源码 */
+    @Configuration(proxyBeanMethods = false)
+    @EnableAutoConfiguration
+    static class WebApp extends App {
+        @Bean
+        RouterFunction<ServerResponse> routes(DurableWebMvc web, SessionBackend backend) {
+            return web.backend("/backend", backend, (request, operation, session) -> {
+                if (session != null && !"tenant-native8".equals(session.namespace())) {
+                    throw new IllegalArgumentException("Fixture namespace required");
+                }
+            });
+        }
     }
 
     /** @author 芋道源码 */

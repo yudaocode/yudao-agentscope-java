@@ -33,6 +33,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.zip.GZIPOutputStream;
 
 /**
@@ -43,6 +44,24 @@ public final class DirectSandboxExecutor implements Executor {
     @FunctionalInterface
     public interface Control {
         String execute(ExecutionRequest request, String command) throws Exception;
+    }
+
+    private static final class SandboxObservationEvent {
+        private static final java.util.logging.Logger LOG =
+                java.util.logging.Logger.getLogger(DirectSandboxExecutor.class.getName());
+
+        void commit() {
+            LOG.log(java.util.logging.Level.FINEST, "DurableSandboxObservation",
+                    new Object[] {executionId, turnId, state, observedExitAt, runnerPidNamespace, observerPidNamespace});
+        }
+
+        String executionId;
+        String turnId;
+        String state;
+        String runnerPidNamespace;
+        String observerPidNamespace;
+
+        long observedExitAt;
     }
 
     private static final String PROGRAM = program();
@@ -94,6 +113,20 @@ public final class DirectSandboxExecutor implements Executor {
     }
 
     @Override
+    public void prepareStart(ExecutionRequest request) {
+        var response = call("prepare", request, Map.of());
+        if (!operationId(request).equals(response.path("handle").asText()))
+            throw new DurableException(
+                    DurableException.Code.UNAVAILABLE, "Sandbox preparation is unconfirmed");
+    }
+
+    @Override
+    public Optional<ExecutionResult> recoverPrepared(ExecutionRequest request, String handle) {
+        checkHandle(request, handle);
+        return Optional.of(outcome(request, call("recover", request, Map.of())));
+    }
+
+    @Override
     public ExecutionResult startExecution(ExecutionRequest request) {
         var response = call("start", request, Map.of());
         if (!operationId(request).equals(response.path("handle").asText()))
@@ -126,9 +159,35 @@ public final class DirectSandboxExecutor implements Executor {
         return DurableJson.convert(reply, OutputPage.class);
     }
 
+    @Override
+    public Optional<Observation> observe(ExecutionRequest request, String handle, long offset) {
+        checkHandle(request, handle);
+        if (offset < 0) throw new IllegalArgumentException("Negative output cursor");
+        var response = call("observe", request, Map.of("offset", offset));
+        var page = response.get("outputPage");
+        return Optional.of(
+                new Observation(
+                        outcome(request, response),
+                        page == null ? null : DurableJson.convert(page, OutputPage.class)));
+    }
+
     private ExecutionResult outcome(ExecutionRequest request, JsonNode response) {
+        var state = ExecutionState.valueOf(response.path("state").asText("UNKNOWN"));
+        if (SandboxObservationEvent.LOG.isLoggable(java.util.logging.Level.FINEST)) {
+            long exit = response.path("processExitObservedAt").asLong();
+            if (exit > 0 || state == ExecutionState.UNKNOWN) {
+                var timing = new SandboxObservationEvent();
+                timing.executionId = request.executionId();
+                timing.turnId = request.turnId();
+                timing.state = state.name();
+                timing.observedExitAt = exit;
+                timing.runnerPidNamespace = response.path("runnerPidNamespace").asText(null);
+                timing.observerPidNamespace = response.path("observerPidNamespace").asText(null);
+                timing.commit();
+            }
+        }
         return new ExecutionResult(
-                ExecutionState.valueOf(response.path("state").asText("UNKNOWN")),
+                state,
                 handle(request),
                 response.get("result"),
                 response.path("error").asText(null));
@@ -141,6 +200,12 @@ public final class DirectSandboxExecutor implements Executor {
         payload.put("tool", request.call().name());
         payload.put("arguments", request.call().arguments());
         payload.put("program", PROGRAM);
+        if (SandboxObservationEvent.LOG.isLoggable(java.util.logging.Level.FINEST)
+                && (operation.equals("query")
+                        || operation.equals("cancel")
+                        || operation.equals("observe"))) {
+            payload.put("diagnostics", true);
+        }
         payload.putAll(extra);
         String encoded =
                 Base64.getEncoder()
