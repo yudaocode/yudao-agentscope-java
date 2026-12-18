@@ -1,5 +1,7 @@
 <!-- YUDAO-COMPATIBILITY-INTRO-BEGIN -->
 
+JDK 17 全量回归（2026-12-18）默认 121 个模块安装成功，15,041 项通过、250 项跳过。包含 Harness、Durable 恢复和沙箱模块的默认测试。
+
 Docker Sandbox 在 JDK 8、17、25 的非 root 容器冷恢复验证中保留了 POSIX 文件模式和脚本可执行位。
 
 发版记录见[芋道变更日志](CHANGELOG-YUDAO.md)。
