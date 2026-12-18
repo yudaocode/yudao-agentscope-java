@@ -1,5 +1,9 @@
 # 芋道兼容版变更记录
 
+## 未发布 · 2026-12-18
+
+- 同步上游 `eac76b3fc`。2.1.0 开发版已回归 Durable 存储、Worker 和 RocketMQ 调度逻辑。RocketMQ 使用测试夹具。
+
 ## 2.1.0-preview-20261202
 - 目标环境为 Spring Boot 3／4 和 JDK 17、25。
 - 同步 Durable 单写入者模型、Harness 子任务唤醒、OpenAI 流恢复与 AgentRun 沙箱状态解析。
